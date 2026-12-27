@@ -28,14 +28,20 @@ int last;
 };
 typedef struct _seqlist SeqList;
 
-
+void odd_even(SeqList *L);
 int main(){
     SeqList* s = malloc(sizeof(SeqList));
-    s->last = 0;
+    s->last = -1;
     printf("请输入12个数据:");
     for(int i = 0;i < 12; i++){
         scanf("%d",&s->elem[i]);
         s->last++;
+    }
+
+    odd_even(s);
+    // 遍历整理后的数据
+    for(int i = 0;i <= s->last; i++){
+        printf("%d ",s->elem[i]);
     }
 
 }
@@ -44,7 +50,20 @@ void odd_even(SeqList *L){
     int left = 0;
     int right = L->last;
  while(left < right){
-    
- }
+ if(L->elem[left] % 2 != 0){
+    left++;
+}
+else if(L->elem[right] % 2 == 0){
+    right--;
+}
 
+else {
+    int temp = L->elem[left];
+    L->elem[left] = L->elem[right];
+    L->elem[right] = temp;
+    left++;
+    right--;
+
+}
+ }
 }
