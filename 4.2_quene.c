@@ -1,7 +1,7 @@
 /*
  * 完成人　：王瑞(2026091601011)
  * 完成时间：2026-11-17, Tue, 16:32:00
- * 说明：自包含版本，不依赖 list.h，可直接 gcc -std=c99 -Wall 编译
+ * 说明：自包含版本
  */
 
 #include <stdio.h>
@@ -16,11 +16,11 @@ typedef struct LinkQueueNode {
     struct LinkQueueNode *next;
 } LinkQueueNode;
 
-typedef LinkQueueNode *LinkQueue;     /* 约定：*LQ 指向队尾结点 */
+typedef LinkQueueNode* LinkQueue;     /* 约定：*LQ 指向队尾结点 */
 
 /* ===== 接口实现 ===== */
 
-bool init_queue(LinkQueue *LQ) {
+bool init_queue(LinkQueue* LQ) {
     if (LQ == NULL) return false;
     LinkQueueNode *head = (LinkQueueNode *)malloc(sizeof(LinkQueueNode));
     if (head == NULL) return false;
