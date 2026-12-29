@@ -18,7 +18,7 @@ printf("%s", buf) 会输出 ewh 后带一个换行
 对比：何时才截断
 只有输入无换行且长度 ≥ n-1 时才会截断并留下残留。
 
-例：n=10，输入 abcdefghijklm（无换行）→ 读 "abcdefghi" 补 '\0'，剩下 "jklm\n" 留在输入缓冲区。
+例：n=10，输入 abcdefghijklm（无换行）→ 读 "abcdefghi(9)" 补 '\0'，剩下 "jklm\n" 留在输入缓冲区。
 
 总结：ewh+回车时，换行在第 4 位就出现，fgets 正常在此终止，保留 '\n'，无残留。
     */
